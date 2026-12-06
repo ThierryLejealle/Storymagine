@@ -336,8 +336,10 @@ public class ChatServiceImpl implements ChatService {
      * honoured — an interjector reacts in one aside, never addressed by the player, and was never
      * meant to have the authority to end a scene (see evols 2026-08-02) ; the marker is still
      * stripped from their reply either way (see RoleplayNarrator), it just has no effect on the act.
-     * Among primary speakers, only the first trigger in the round is honoured (a later one in the
-     * same round is ignored — a rare edge case, not worth a second act advance mid-round).
+     * A trigger is only noted : the act advances ONCE, after the whole round (also after an early
+     * end by Stop), so the speakers after the one who triggered it still answer in the scene the
+     * player was in, and the new scene's opening narration closes the round. Advancing mid-round
+     * made the next speaker play in a scene nobody had set up.
      * replacedTurnCount is threaded straight into the result — see ChatTurnResult.
      * A speaker's presence is re-checked right before their own turn (not just once when the round
      * was planned) : the player can mute an Npc mid-round (see ChatWebServer's /cycle-activity, not
@@ -364,6 +366,7 @@ public class ChatServiceImpl implements ChatService {
                                                       ExchangeProgressListener listener) {
         List<ChatTurn> replyTurns = new ArrayList<>();
         boolean actAdvanced = false;
+        boolean nextActTriggered = false;
         List<ChatTurn> narratorTurnsFromAdvance = List.of();
 
         for (RoundSpeaker round : speakers) {
@@ -395,13 +398,16 @@ public class ChatServiceImpl implements ChatService {
             replyTurns.add(replyTurn);
             listener.onTurnReady(replyTurn);
 
-            if (reply.triggeredNextAct() && !round.interjecting() && !actAdvanced) {
-                int sizeBeforeAdvance = session.turns().size();
-                actAdvanced = session.advanceAct();
-                if (actAdvanced) {
-                    narratorTurnsFromAdvance = session.turns().subList(sizeBeforeAdvance, session.turns().size());
-                    for (ChatTurn narratorTurn : narratorTurnsFromAdvance) listener.onTurnReady(narratorTurn);
-                }
+            // Noted only : the scene changes once the whole round is played (see the javadoc above).
+            if (reply.triggeredNextAct() && !round.interjecting()) nextActTriggered = true;
+        }
+
+        if (nextActTriggered) {
+            int sizeBeforeAdvance = session.turns().size();
+            actAdvanced = session.advanceAct();
+            if (actAdvanced) {
+                narratorTurnsFromAdvance = session.turns().subList(sizeBeforeAdvance, session.turns().size());
+                for (ChatTurn narratorTurn : narratorTurnsFromAdvance) listener.onTurnReady(narratorTurn);
             }
         }
 

@@ -250,6 +250,12 @@ courant. Aucun appel au modèle n'est fait pour l'afficher.
   glisse dans l'historique et le résumé (§2.7, §7.1). Un acte d'introduction court, avec une condition
   `[NEXT ACT]` simple (par exemple « dès que le joueur a répondu »), limite encore ce coût.
 - Même règle de 3e personne que la prémisse (§2.2).
+- **Narration d'ouverture assez riche, sans spoiler.** Le `[...]` d'ouverture d'une scène doit donner de quoi
+  jouer : le lieu et son ambiance (un ou deux détails concrets), qui est là et ce que chacun fait à cet instant,
+  une accroche immédiate (objet, bruit, question en suspens) et la transition si besoin. Deux à quatre
+  phrases ; test : un joueur qui ne lit que ce texte sait où il est, avec qui, et quoi dire en premier. On
+  l'étoffe avec le présent, jamais avec ce qui arrivera (§7.1). Les PNJ le relisent à chaque tour : quatre
+  phrases au plus.
 - **Transitions.** Pour que le flux d'une scène à l'autre reste logique (deux amis se battent, la scène
   d'après ils étudient ensemble), la scène suivante peut commencer son `[...]` par une ou deux phrases de
   transition, sans ajouter de scène jouée : « [Les deux amis ont fait la paix après la dispute. Le lendemain,

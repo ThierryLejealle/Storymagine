@@ -107,6 +107,13 @@ Règles non négociables :
    Pas besoin d'une scène jouée. Ne dire que ce que le `[NEXT ACT]` précédent garantit, ou rester neutre
    (« Plus tard dans la journée »). Ne jamais décider ce que le joueur a fait ou ressenti. C'est une
    proposition : dire à l'utilisateur lesquelles on a ajoutées, pour qu'il les garde ou les retire.
+3 ter. **Narration d'ouverture assez riche, sans spoiler.** Le `[...]` d'ouverture de chaque scène amène le
+   joueur dans la scène : le **lieu** et son ambiance (un ou deux détails concrets : un bruit, une lumière,
+   une odeur), **qui est là** (tous les PNJ présents nommés) et ce que chacun fait à cet instant, une
+   **accroche** immédiate (un objet, un bruit, une question en suspens) pour que le joueur sache quoi dire en
+   premier, et la transition si la scène suit une autre. Deux à quatre phrases. Test : un joueur qui ne lit que
+   ce texte sait où il est, avec qui, et quoi dire en premier ? Sinon l'étoffer avec le présent, jamais avec ce
+   qui arrivera. Les PNJ relisent ce texte à chaque tour tant que la scène dure : quatre phrases au plus.
 4. **Le premier acte** doit dire au joueur qui il est, où il est, qui est présent (nommé) et le
    but général. Une ligne purement atmosphérique laisse le joueur perdu.
 5. **Sans acte**, un seul bloc `[...]` est affiché : pour plusieurs scènes, faire de vrais actes.
@@ -396,6 +403,8 @@ Trois contrôles, tous à oui :
 Enfin la **continuité** : si la scène suivante ne découle pas naturellement du fait qui termine celle-ci
 (temps écoulé, lieu, ambiance : une bagarre, puis une étude paisible), la combler par une transition au début
 du `[...]` de la scène suivante (règle 3 bis). Lister à l'utilisateur les transitions ajoutées.
+Vérifier aussi que la **narration d'ouverture** de chaque scène est assez riche (règle 3 ter) : la relire seule,
+un joueur saurait-il où il est, avec qui, et quoi dire en premier ?
 Corriger en ajoutant ou en changeant une consigne quand c'est la scène qui est fausse, en changeant la condition
 quand c'est elle. Refaire la vérification des fuites sur toute scène modifiée, et montrer le tableau corrigé à
 l'utilisateur.

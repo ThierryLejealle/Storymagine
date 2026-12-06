@@ -93,6 +93,19 @@ or just before the situation:
 - Never decide what the player did or felt. Describe the world and the NPCs.
 - A transition is a proposal: tell the user which ones you added so they can keep, change or remove them.
 
+## Opening narration: rich enough, without spoilers
+The opening `[...]` line is what brings the player into the scene. It must give enough to play, and nothing
+about what comes next:
+- **Where**: the place and its mood, with one or two concrete details (a sound, a light, a smell).
+- **Who**: every NPC present, named, and what each is doing at this very moment.
+- **The hook**: something to react to right now (an object, a noise, a question hanging in the air), so the
+  player knows what to say first.
+- **The thread**: when the scene follows another one, the transition (see above).
+- Two to four sentences. Test: a player who reads only this text knows where they are, who is with them and
+  what to say first. If not, enrich it with the present, never with events to come.
+- The NPCs re-read this text at every turn while the scene lasts: long text costs context and gets copied.
+  Four sentences is the ceiling.
+
 ## Variety lines
 A `{N%}` line in a scene stays in the prompt at every turn of that scene: write it as a state, not as an action
 that happens once. Keep the global style short and generic; put the mood of a place in its scene style.

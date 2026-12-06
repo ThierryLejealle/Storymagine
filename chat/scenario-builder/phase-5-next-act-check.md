@@ -45,6 +45,12 @@ mood that changed: a fight, then a quiet study), bridge it with a short narrativ
 the next scene's opening `[...]` line (`ref-writing-tips.md`, "Transitions between scenes"). It is a sentence,
 not a new scene. List the transitions you add, one line each, so the user can keep, change or remove them.
 
+## Step 4 bis: is the opening narration rich enough?
+For each scene, read only its opening `[...]` line (transition included). Could a player who reads just that
+text say where they are, who is with them and what to say first? If not, enrich it with the present
+(`ref-writing-tips.md`, "Opening narration"): place and mood, each NPC present and what it is doing, one hook.
+Never add what happens later, and stay within four sentences.
+
 ## Step 5: fix, then report
 - Fix by adding or changing an NPC line first when the scene is the problem; change the condition when the
   condition is the problem.

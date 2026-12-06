@@ -1366,6 +1366,34 @@ class ChatServiceImplTest {
     }
 
     @Test
+    void nextActTriggeredByTheFirstSpeakerChangesTheSceneOnlyAfterTheWholeRound(@TempDir Path root) throws IOException {
+        writeTwoNpcScenarioFiles(root, "inn");
+        writeActs(root, "inn", "First act text.", "Second act text.\n[Next morning, the inn is quiet.]");
+        SequencedModelCallPort roleplayLlm = new SequencedModelCallPort(32_768, List.of(
+            "*nods* Elena is done here. [NEXT ACT]", "*grins* Marcus has the last word."));
+        ChatServiceImpl service = new ChatServiceImpl(new ChatFileStorageAdapter(), new RoleplayNarrator(roleplayLlm),
+            new ChatSummarizer(new StubModelCallPort(32_768, "FOLDED", 0)), new NextActReadinessAnalyst(roleplayLlm), new NpcMindStateAnalyst(roleplayLlm));
+        ChatScenario scenario = service.loadScenario(root, "inn");
+        ChatSession session = service.openSession(root, scenario, true);
+        session.updateGenerationSettings(alwaysInterject());
+
+        ChatTurnResult result = service.sendMessage(root, session, "Elena, what do you make of this?");
+
+        assertEquals("elena", result.replyTurns().get(0).npcId());
+        assertEquals("marcus", result.replyTurns().get(1).npcId(), "le PNJ suivant repond encore apres le declenchement");
+        var marcusPrompt = session.lastReplyTrace().orElseThrow();
+        assertTrue(marcusPrompt.user().contains("First act text.") || marcusPrompt.system().contains("First act text."),
+            "marcus parle dans la scene en cours");
+        assertFalse(marcusPrompt.user().contains("Second act text.") || marcusPrompt.system().contains("Second act text."),
+            "marcus ne lit pas la scene suivante");
+        assertTrue(result.actAdvanced());
+        assertEquals(2, session.currentAct());
+        assertEquals(List.of(result.playerTurn(), result.replyTurns().get(0), result.replyTurns().get(1),
+            new ChatTurn(ChatTurn.Speaker.NARRATOR, "Next morning, the inn is quiet.")), result.newTurns(),
+            "la narration de la nouvelle scene clot la ronde");
+    }
+
+    @Test
     void zeroInterjectionChanceNeverMakesOthersReact(@TempDir Path root) throws IOException {
         writeTwoNpcScenarioFiles(root, "inn");
         ChatServiceImpl service = newService(32_768);

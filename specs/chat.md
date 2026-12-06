@@ -67,7 +67,10 @@ chatscenarios/{nom}/
    jouées en dessous. Deux actes séquentiels indépendants = deux titres du même niveau.
 4. Dans chaque scène jouée :
    - lignes `[...]` (crochet ouvrant en début de ligne, fermant en fin de ligne) : narration
-     affichée au joueur quand l'acte devient courant, et aussi lue par les PNJ. 3e personne.
+     affichée au joueur quand l'acte devient courant, et aussi lue par les PNJ. 3e personne. Assez
+     riche pour amener la scène sans la dévoiler : lieu et ambiance, PNJ présents et ce qu'ils font,
+     une accroche, deux à quatre phrases. Affichage dans le chat : texte centré en police à empattement,
+     précédé d'un ornement `─── ✦ ───` (classe `.narrator-note` de `chat.html`).
    - texte de consigne lu par le LLM seulement, en trois temps : `Point de départ` (la situation
      actuelle), une consigne par PNJ (ce qu'il fait ou tente dans CETTE scène), `Quand écrire
      [NEXT ACT]` (libellés = convention, non parsés).
@@ -123,6 +126,10 @@ ne reçoivent que la fiche publique des autres (le secret ne fuit jamais).
 - Le LLM écrit `[NEXT ACT]` à la fin de sa réponse ; le marqueur est retiré avant affichage et
   l'acte suivant devient courant : ses lignes `[...]` sont ajoutées à l'historique comme tours
   NARRATOR.
+- **Fin de ronde** : le `[NEXT ACT]` d'un PNJ principal est seulement noté (celui d'un PNJ qui
+  intervient en aparté est sans effet). L'acte n'avance qu'**une fois**, après la ronde entière :
+  les PNJ suivants répondent encore dans la scène en cours, puis la narration `[...]` de la nouvelle
+  scène clôt la ronde. Même règle si Stop interrompt la ronde après au moins une réplique.
 - Correction manuelle : boutons Précédent / Suivant. Bouton 🔍 : `NextActReadinessAnalyst`
   analyse sans rien persister où en est la condition (voir son `.md`). Bouton d'analyse d'état
   d'esprit : `NpcMindStateAnalyst`.
